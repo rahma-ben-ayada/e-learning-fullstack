@@ -41,11 +41,14 @@ function Login() {
         throw new Error(result.error);
       }
 
+      // Store token in localStorage
+      localStorage.setItem('token', result.token);
+      
       setTimeout(() => {
         dispatchUser({ type: "LOG_IN", payload: result.data });
         dispatchAlert({
           type: "SHOW",
-          payload: result.message,
+          payload: 'Registration successful! Please login.',
           variant: "Success",
         });
         setUserDetails({

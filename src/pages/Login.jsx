@@ -34,6 +34,12 @@ const Login = () => {
         throw new Error(result.error || "Login failed");
       }
 
+      // Store token in localStorage
+      localStorage.setItem('token', result.token);
+      
+      // Dispatch login action
+      dispatchUser({ type: "LOG_IN", payload: result.data });
+      
       navigate("/profile");
     } catch (err) {
       setError(err.message);
